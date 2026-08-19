@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>DSH Whale Pet</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body data-state="idle">
+
+  <div id="stage">
+
+    <!-- 说话气泡：思考 / 等待 时显示文字 -->
+    <div id="bubble"></div>
+
+    <!-- 睡觉专用：Z z Z 三个字母斜向往右上方递增，不用横排的气泡 -->
+    <div id="zzz">
+      <span>Z</span><span>z</span><span>Z</span>
+    </div>
+
+    <!-- 鲸鱼本体：四张图切换 —— 睁眼版（默认）/ 闭眼版（睡觉）/ 喷水版（完成任务、太久没响应）/ 拍鳍版（敲代码中） -->
+    <img id="whale" src="assets/whale-open.png" alt="whale" />
+
+    <!-- 水花：起跳落水 / 拍水时出现 -->
+    <div id="splash"></div>
+
+  </div>
+
+<script src="renderer.js"></script>
+</body>
+</html>

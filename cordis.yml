@@ -1,0 +1,14 @@
+# 这是一个"补丁覆盖文件"，用来告诉 DSH："除了你原本要加载的东西，
+# 再多挂载 dsh-whale-pet 这个插件"。
+#
+# 用法：把这个仓库 clone 下来之后，从 deepseek-harness 仓库根目录，
+# 启动时加上 --patch 指向这个文件：
+#
+#   pnpm dsh web --patch /绝对路径/dsh-whale-pet/cordis.yml
+#
+# 把 /绝对路径/dsh-whale-pet 换成你实际 clone 这个仓库的路径
+# （在这个文件夹里执行 pwd 就能拿到）。
+
+- insert:
+  - id: dsh-whale-pet
+    name: '/绝对路径/dsh-whale-pet/src/index.ts'

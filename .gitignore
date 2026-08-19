@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-electron/
+build/
+out/
+*.log
+.DS_Store
+.env
+.env.local
+
+# 打包出来的安装包体积很大，不进版本库
+desktop-pet/dist/
+desktop-pet/out/

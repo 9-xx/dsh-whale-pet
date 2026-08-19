@@ -1,0 +1,167 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: -apple-system, "Microsoft YaHei", sans-serif;
+  user-select: none;
+  -webkit-app-region: drag; /* 整个窗口都能按住拖动，无边框窗口默认拖不动，靠这个属性打开 */
+}
+
+#stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+#whale {
+  width: 170px;
+  height: auto;
+  /* 支点选在接近头部的位置（不是正下方中心）——这样旋转的时候，
+     离支点远的尾巴那一端摆动弧度明显更大，头部几乎不动，
+     视觉上就是"甩尾巴"而不是整条身体一起晃 */
+  transform-origin: 28% 75%;
+  filter: drop-shadow(0 6px 4px rgba(0,0,0,0.25));
+}
+
+/* ---------- 循环状态动画 ---------- */
+/* 除了原本的上下浮动/倾斜，这几个循环动画都加了一点点 rotate，
+   配合上面调整过的支点位置，就会表现成"尾巴在摆" */
+
+@keyframes idleBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-6px) rotate(2.5deg); }
+}
+@keyframes thinkTilt {
+  0%, 100% { transform: rotate(-5deg); }
+  50%      { transform: rotate(5deg); }
+}
+@keyframes sleepFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-2px) rotate(1.2deg); }
+}
+
+body[data-state="idle"]    #whale { animation: idleBob 3s ease-in-out infinite; }
+/* working 状态特意不加整体身体动画——只想要鳍肢在拍动（靠 renderer.js
+   切换睁眼图/拍鳍图两张图实现），身体和头保持不动，不会跟着一起晃 */
+body[data-state="thinking"] #whale { animation: thinkTilt 1.6s ease-in-out infinite; }
+body[data-state="waiting"] #whale { animation: idleBob 2.2s ease-in-out infinite; }
+body[data-state="sleeping"] #whale { animation: sleepFloat 4s ease-in-out infinite; }
+
+/* ---------- 气泡（思考 / 等待 / 睡眠）---------- */
+/* 位置对着新图里"头顶偏左"的地方（头在画面左侧，参考实测头顶大约在
+   22% 高度、脸部大约在 39% 宽度，气泡摆在头顶再往上一点） */
+
+#bubble {
+  position: absolute;
+  top: 40%;
+  left: 22%;
+  z-index: 5; /* 确保气泡显示在鲸鱼图片上面，不被挡住 */
+  background: rgba(255,255,255,0.92);
+  border-radius: 18px;
+  padding: 6px 16px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #245a90;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  white-space: nowrap;
+}
+body[data-state="thinking"] #bubble,
+body[data-state="waiting"] #bubble {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- 睡觉专用 Zzz：三个字母斜向往右上方递增大小，慢慢飘 ---------- */
+
+#zzz {
+  position: absolute;
+  top: 50%;
+  left: 27%;
+  z-index: 5; /* 同样要显示在鲸鱼图片上面 */
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+body[data-state="sleeping"] #zzz {
+  opacity: 1;
+}
+#zzz span {
+  position: absolute;
+  color: #4a7fb5;
+  font-weight: 700;
+  font-family: -apple-system, "Microsoft YaHei", sans-serif;
+}
+/* 三个字母各自的位置、大小、飘动的时间差——沿着右上方向依次变大，
+   偏移距离缩小了一些，让整体离脑袋更近，不会显得飘太远 */
+#zzz span:nth-child(1) { left: 0px;  top: 0px;   font-size: 12px; animation: zzzFloat 3s ease-in-out infinite; }
+#zzz span:nth-child(2) { left: 6px;  top: -9px;  font-size: 16px; animation: zzzFloat 3s ease-in-out 0.5s infinite; }
+#zzz span:nth-child(3) { left: 13px; top: -19px; font-size: 20px; animation: zzzFloat 3s ease-in-out 1s infinite; }
+
+@keyframes zzzFloat {
+  0%   { opacity: 0; transform: translate(0, 4px) scale(0.8); }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(6px, -10px) scale(1.1); }
+}
+
+/* ---------- 水花（落水 / 拍水）---------- */
+
+#splash {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 60px;
+  height: 16px;
+  margin-left: -30px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(180,225,250,0.9) 0%, rgba(180,225,250,0) 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes splashPop {
+  0%   { transform: scale(0.3); opacity: 0; }
+  30%  { opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+#splash.play { animation: splashPop 0.6s ease-out forwards; }
+
+/* ---------- 跃起（长时间未响应，吸引注意）---------- */
+
+@keyframes jumpArc {
+  0%   { transform: translateY(0) rotate(0deg); }
+  35%  { transform: translateY(-95px) rotate(-8deg); }
+  55%  { transform: translateY(-95px) rotate(6deg); }
+  80%  { transform: translateY(0) rotate(-3deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+#whale.jump { animation: jumpArc 1s cubic-bezier(.34,1.4,.64,1) !important; }
+
+/* ---------- 完成时开心喷水，做一个小弹跳 ---------- */
+
+@keyframes doneBounce {
+  0%   { transform: translateY(0) rotate(0deg); }
+  30%  { transform: translateY(-16px) rotate(-4deg); }
+  55%  { transform: translateY(0) rotate(3deg); }
+  75%  { transform: translateY(-6px) rotate(-2deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+#whale.done-bounce { animation: doneBounce 0.7s ease-out !important; }
+
+/* ---------- 被点击时的开心反应 ---------- */
+
+@keyframes happyBounce {
+  0%   { transform: translateY(0) rotate(0deg) scale(1); }
+  25%  { transform: translateY(-14px) rotate(-6deg) scale(1.06); }
+  50%  { transform: translateY(0) rotate(5deg) scale(1); }
+  75%  { transform: translateY(-6px) rotate(-3deg) scale(1.03); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+#whale.happy-bounce { animation: happyBounce 0.6s ease-out !important; }

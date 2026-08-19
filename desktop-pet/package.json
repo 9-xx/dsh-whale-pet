@@ -1,0 +1,16 @@
+{
+  "name": "dsh-whale-pet",
+  "version": "0.1.0",
+  "description": "DSH 蓝鲸桌宠原型 —— 悬浮置顶窗口 + 状态机动画",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.0.0"
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "node-window-manager": "^2.2.4"
+  }
+}

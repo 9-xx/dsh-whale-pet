@@ -1,0 +1,21 @@
+{
+  "name": "dsh-whale-pet",
+  "version": "0.1.0",
+  "description": "DSH 蓝鲸桌宠插件——把 DSH 内部的 agent 状态(idle/running/审批中/反问用户)翻译成桌宠状态，通过本地 WebSocket 广播给配套的 desktop-pet 桌面程序显示；还会在系统里追踪其他桌宠（比如 ChatGPT 桌宠）并"骚扰"它们。",
+  "type": "module",
+  "private": true,
+  "main": "src/index.ts",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "desktop-pet"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*"
+  }
+}
