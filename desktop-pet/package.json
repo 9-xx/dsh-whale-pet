@@ -1,16 +1,41 @@
 {
-  "name": "dsh-whale-pet",
+  "name": "dsh-whale-pet-desktop",
   "version": "0.1.0",
-  "description": "DSH 蓝鲸桌宠原型 —— 悬浮置顶窗口 + 状态机动画",
+  "description": "DSH 蓝鲸桌宠 —— 悬浮置顶窗口 + 状态机动画 + 骚扰其他桌宠",
   "main": "main.js",
+  "author": "dsh-whale-pet contributors",
+  "license": "MIT",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux"
   },
   "devDependencies": {
-    "electron": "^37.0.0"
+    "electron": "^37.0.0",
+    "electron-builder": "^25.1.8"
   },
   "dependencies": {
     "ws": "^8.18.0",
     "node-window-manager": "^2.2.4"
+  },
+  "build": {
+    "appId": "com.dsh-whale-pet.desktop",
+    "productName": "DSH Whale Pet",
+    "files": [
+      "**/*",
+      "!*.md"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": ["dmg", "zip"]
+    },
+    "win": {
+      "target": ["nsis", "portable"]
+    },
+    "linux": {
+      "target": ["AppImage"]
+    }
   }
 }
