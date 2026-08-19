@@ -1,6 +1,6 @@
 # dsh-whale-pet
 
-一只蓝鲸桌宠，接 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的真实 agent 状态自动换动作（敲代码中/思考/等审批/完成/睡眠……），还会在你的电脑上到处找别的桌宠（目前认得 ChatGPT 桌宠），凑过去"骚扰"一下。
+一只蓝鲸桌宠，接 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的真实 agent 状态自动换动作（敲代码中/思考/等审批/完成/睡眠……），还会在你的电脑上到处找别的桌宠（目前认得 ChatGPT 桌宠），凑过去"亲热"一下。
 
 ![状态: idle/working/thinking/attention/waiting/done/sleeping](https://img.shields.io/badge/states-7-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
@@ -33,7 +33,7 @@ pnpm dsh web --patch /绝对路径/dsh-whale-pet/cordis.yml
 
 看到终端打出 `[pet-bridge] 桌宠桥接已启动，监听 ws://127.0.0.1:8787` 就说明装成功了。
 
-> **也可以尝试** DSH 官方的 `dsh plugin add github:你的用户名/dsh-whale-pet` 一键安装方式——这个仓库把插件放在了根目录，理论上应该支持这种更简单的装法，但我们没有实测过（DSH 插件市场的具体 manifest 格式还在快速变化），如果这个不好使，用上面 `--patch` 那个方法，那个是经过完整验证的。
+> **也可以尝试** DSH 官方的 `dsh plugin add github:9-xx/dsh-whale-pet` 一键安装方式——这个仓库把插件放在了根目录，理论上应该支持这种更简单的装法，但我们没有实测过（DSH 插件市场的具体 manifest 格式还在快速变化），如果这个不好使，用上面 `--patch` 那个方法，那个是经过完整验证的。
 
 ### 2. 装桌宠
 
@@ -60,7 +60,7 @@ npm start
 ## 已知限制
 
 - 只在 macOS 上完整测试过；Windows 应该能跑（用的都是跨平台 API），但没有实测
-- "骚扰"功能靠窗口标题 + 长宽比识别目标，换一个从没见过的桌宠可能识别不准，需要调 `desktop-pet/harass.js` 里的匹配规则
+- "亲热"功能靠窗口标题 + 长宽比识别目标，换一个从没见过的桌宠可能识别不准，需要调 `desktop-pet/harass.js` 里的匹配规则
 - DSH 本身还在快速迭代阶段，插件订阅的内部事件名字将来可能会变
 
 ## License
