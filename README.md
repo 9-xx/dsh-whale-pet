@@ -43,7 +43,7 @@ npm install
 npm start
 ```
 
-详见 [`desktop-pet/README.md`](./desktop-pet/README.md)——里面有完整的快捷键列表、每个状态怎么触发、"骚扰"功能怎么调的说明。
+详见 [`desktop-pet/README.md`](./desktop-pet/README.md)——里面有完整的快捷键列表、每个状态怎么触发、"亲热"功能怎么调的说明。
 
 ## 7 种状态
 
